@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Databricks
+.databricks/
+
+# OS
+.DS_Store
+
+# Secrets - IMPORTANT!
+*.env
+credentials.json
+secrets/
+*_secret*
+*_token*
+
+# Logs
+*.log
+
+# Testing
+.pytest_cache/
+.coverage

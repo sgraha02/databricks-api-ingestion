@@ -1,0 +1,36 @@
+# Incremental Load Configuration Example
+# This example shows incremental loading based on timestamp
+
+source:
+  name: "my_api_incremental"
+  base_url: "https://api.example.com"
+  endpoint: "/v1/events"
+  timeout: 30
+
+auth:
+  bearer_token: "${BEARER_TOKEN}"
+
+pagination:
+  strategy: "cursor"
+  data_key: "results"
+  page_param: "cursor"
+  page_size_param: "limit"
+  page_size: 200
+  next_token_key: "next_cursor"
+
+destination:
+  catalog: "main"
+  schema: "bronze"
+  table: "api_events"
+  checkpoint_table: "api_events_checkpoint"  # Optional: defaults to {table}_checkpoint
+  write_mode: "append"
+  optimize: true
+
+incremental:
+  enabled: true
+  type: "timestamp"  # Options: timestamp, id
+  field: "updated_at"  # Field name in API data
+  filter_param: "updated_since"  # Parameter name to send to API
+
+ingestion:
+  description: "Incremental load of events from Example API"

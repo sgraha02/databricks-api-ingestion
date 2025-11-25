@@ -1,0 +1,35 @@
+# Basic API Ingestion Configuration Example
+# This example shows a simple page-number based pagination
+
+source:
+  name: "my_api_source"
+  base_url: "https://api.example.com"
+  endpoint: "/v1/users"
+  timeout: 30
+  params:
+    status: "active"
+    # Add any other query parameters your API requires
+
+auth:
+  bearer_token: "${BEARER_TOKEN}"  # Reference to secret or environment variable
+  # additional_headers:
+  #   X-Custom-Header: "value"
+
+pagination:
+  strategy: "page_number"  # Options: page_number, cursor, offset
+  data_key: "data"  # Key in API response containing the data array
+  page_param: "page"
+  page_size_param: "page_size"
+  page_size: 100
+  next_page_key: "has_more"  # Optional: key indicating if there are more pages
+  # max_pages: 10  # Optional: limit maximum pages to fetch
+
+destination:
+  catalog: "main"
+  schema: "bronze"
+  table: "api_users"
+  write_mode: "append"  # Options: append, overwrite
+  optimize: true
+
+ingestion:
+  description: "Ingest user data from Example API"

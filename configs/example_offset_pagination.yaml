@@ -1,0 +1,27 @@
+# Offset-based Pagination Configuration Example
+
+source:
+  name: "offset_api_source"
+  base_url: "https://api.example.com"
+  endpoint: "/v2/products"
+  timeout: 30
+  params:
+    category: "electronics"
+
+auth:
+  bearer_token: "${BEARER_TOKEN}"
+
+pagination:
+  strategy: "offset"
+  data_key: "items"
+  page_size: 50
+
+destination:
+  catalog: "main"
+  schema: "bronze"
+  table: "api_products"
+  write_mode: "overwrite"  # Full refresh each time
+  optimize: true
+
+ingestion:
+  description: "Full refresh load of products from Example API"

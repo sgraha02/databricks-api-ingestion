@@ -1,0 +1,50 @@
+# Open Brewery DB API Configuration
+# API Docs: https://www.openbrewerydb.org/documentation
+# This is a free, public API with real brewery data - no authentication required
+
+source:
+  name: "open_brewery_db"
+  base_url: "https://api.openbrewerydb.org"
+  endpoint: "/v1/breweries"
+  timeout: 30
+  params:
+    # Optional: filter by state, city, type, etc.
+    # per_page is handled by pagination config below
+
+# No auth section - this API doesn't require authentication
+
+pagination:
+  strategy: "page_number"
+  data_key: "."  # Response is directly an array
+  page_param: "page"
+  page_size_param: "per_page"
+  page_size: 50  # API supports up to 200 per page
+  max_pages: 10  # Limit to 500 breweries for testing
+
+destination:
+  catalog: "chip_catalog"
+  schema: "default"
+  table: "breweries"
+  write_mode: "overwrite"  # Use overwrite for initial testing
+  optimize: true
+
+ingestion:
+  description: "Ingest brewery data from Open Brewery DB API"
+
+# Example API Response:
+# [
+#   {
+#     "id": "5128df48-79fc-4f0f-8b52-d06be54d0cec",
+#     "name": "10 Barrel Brewing Co",
+#     "brewery_type": "large",
+#     "address_1": "1501 E St",
+#     "city": "San Diego",
+#     "state_province": "California",
+#     "postal_code": "92101",
+#     "country": "United States",
+#     "longitude": "-117.129593",
+#     "latitude": "32.714813",
+#     "phone": "6195782311",
+#     "website_url": "http://10barrel.com"
+#   }
+# ]

@@ -1,0 +1,6 @@
+requests>=2.31.0
+pyspark>=3.4.0
+delta-spark>=2.4.0
+pyyaml>=6.0
+python-dateutil>=2.8.2
+tenacity>=8.2.3

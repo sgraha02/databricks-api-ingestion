@@ -1,0 +1,40 @@
+# Test Configuration - JSONPlaceholder API (No Authentication)
+# This is a free, public API perfect for testing the ingestion framework
+# API Docs: https://jsonplaceholder.typicode.com/
+
+source:
+  name: "jsonplaceholder_posts"
+  base_url: "https://jsonplaceholder.typicode.com"
+  endpoint: "/posts"
+  timeout: 30
+
+# No auth section - this API doesn't require authentication
+
+pagination:
+  strategy: "page_number"
+  data_key: "."  # Response is directly an array, not nested
+  page_param: "_page"
+  page_size_param: "_limit"
+  page_size: 10
+  max_pages: 5  # Limit to 50 records for testing (100 total posts available)
+
+destination:
+  catalog: "main"
+  schema: "bronze"
+  table: "test_posts"
+  write_mode: "overwrite"  # Use overwrite for testing
+  optimize: true
+
+ingestion:
+  description: "Test ingestion from JSONPlaceholder API - Posts endpoint"
+
+# Example API Response:
+# [
+#   {
+#     "userId": 1,
+#     "id": 1,
+#     "title": "sunt aut facere...",
+#     "body": "quia et suscipit..."
+#   },
+#   ...
+# ]
